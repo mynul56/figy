@@ -60,18 +60,11 @@ export function FileInput({ onJobCreated }: FileInputProps) {
             onJobCreated(jobId);
         } catch (err: any) {
             console.error('Full error:', err);
-            console.error('Error name:', err.name);
-            console.error('Error code:', err.code);
             console.error('Error response:', err.response?.data);
 
             let errorMessage = 'Failed to start generation';
 
-            // Check for network errors
-            if (err.code === 'ERR_NETWORK' || err.message === 'Network Error') {
-                errorMessage = 'Cannot connect to backend server. Please ensure the backend is running on http://localhost:3001';
-            } else if (err.code === 'ECONNREFUSED') {
-                errorMessage = 'Backend server is not running. Please start the backend server first.';
-            } else if (err.response?.data?.message) {
+            if (err.response?.data?.message) {
                 const msg = err.response.data.message;
                 errorMessage = Array.isArray(msg) ? msg.join(', ') : msg;
 
@@ -181,7 +174,7 @@ export function FileInput({ onJobCreated }: FileInputProps) {
                     </p>
                 </div>
 
-                {/* Error Message */}rounded-lg p-4"
+                {/* Error Message */}rounded-lg p-4">
                 <div className="flex">
                     <div className="flex-shrink-0">
                         <svg
@@ -203,7 +196,7 @@ export function FileInput({ onJobCreated }: FileInputProps) {
                 <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg">
                     {error}
                 </div>
-
+                )}
 
                 {/* Submit Button */}
                 <button

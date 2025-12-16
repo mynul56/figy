@@ -10,9 +10,8 @@ async function bootstrap() {
     const configService = app.get(ConfigService);
 
     // Enable CORS
-    const corsOrigin = configService.get('CORS_ORIGIN');
     app.enableCors({
-        origin: corsOrigin ? corsOrigin.split(',') : ['http://localhost:3000', 'http://localhost:3002', 'http://localhost:3003'],
+        origin: configService.get('CORS_ORIGIN') || 'http://localhost:3000',
         credentials: true,
     });
 
